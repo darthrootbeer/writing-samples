@@ -1,14 +1,14 @@
 # Building a documentation system, not writing documentation
 
-How I directed an AI-assisted pipeline that rebuilt Forage's developer docs, restructured 42 of roughly 110 pages under a real information architecture, and shipped a documentation MCP server and llms.txt for AI coding assistants.
+How I directed an AI-assisted pipeline that rebuilt Forage's developer docs, restructured 42 of roughly 110 pages under a real information architecture, and made the docs work better for AI coding assistants.
 
 **Verify it yourself:** [docs.joinforage.app](https://docs.joinforage.app) is the live site — every claim below checks against it directly.
 
 ## Role, period, what this is
 
-I was a Documentation Engineer at Forage, a payments company that processes SNAP/EBT and HSA/FSA transactions for platforms and merchants. By 2026 my actual job was not writing docs. It was directing and building the system that produced them.
+I was the Technical Writer at Forage, working as its sole documentation engineer. Forage is a payments company that processes SNAP/EBT and HSA/FSA transactions for platforms and merchants. By 2026 my actual job was not writing docs. It was directing and building the system that produced them.
 
-That distinction is the point, not a caveat. Roughly 65 to 75 percent of my time went into tooling: building and running a multi-stage pipeline where AI did the research, drafting, and verification, under my direction and review. I selected the framework, designed the pipeline, built the tools, and checked the output. I did not personally draft the final published pages. Directing an AI-assisted system to produce accurate, well-structured technical docs at scale is the skill. This case study is about that system.
+That distinction is the point, not a caveat. By my own estimate, roughly 65 to 75 percent of my time went into tooling: building and running a multi-stage pipeline where AI did the research, drafting, and verification, under my direction and review. I selected the framework, designed the pipeline, built the tools, and checked the output. I did not personally draft the final published pages. Directing an AI-assisted system to produce accurate, well-structured technical docs at scale is the skill. This case study is about that system.
 
 ## The problem
 
@@ -38,7 +38,7 @@ Research, drafting, and verification are AI-assisted stages, run under my direct
 
 **The Diátaxis restructure.** I researched documentation framework options independently and picked Diátaxis, which separates content into four clear types: tutorials, how-to guides, reference, and explanation. I implemented it across the corpus myself. Seven full guide sets were rebuilt under the new structure. About 42 of roughly 110 guide and reference pages were restructured. A dedicated audit-and-split tool, which flags pages mixing types and proposes how to split them, has been run 203 times.
 
-**llms.txt and the MCP server.** Two artifacts built specifically for AI readers, covered in detail below.
+**Docs for AI readers.** Our docs platform, ReadMe, provides an llms.txt index and an MCP server. I updated the llms.txt index to current standards by adding section headings, and I wrote the documentation that tells AI tools where the MCP server's knowledge stops. Covered below.
 
 ## Why machine-readable docs matter now
 
@@ -46,7 +46,7 @@ This is the forward-looking part, and it's worth taking seriously: docs increasi
 
 **llms.txt** is a plain-text index published at `docs.joinforage.app/llms.txt`. It lists every guide and reference page as a link with a one-line description, so an AI agent can find the right page without crawling the whole site. Many tools now check for this file automatically. Every page also supports a `.md` suffix for a clean markdown version, no HTML stripping required.
 
-**The Forage MCP server** goes further: it lets a connected AI coding assistant query the API documentation directly while a developer works, instead of relying on training data that might be stale or wrong. It exposes five tools. Four are read-only lookups: list every API endpoint, search endpoints by keyword, get the full schema and error catalog for one endpoint, and get the sandbox and production base URLs. The fifth, `execute-request`, runs a live API call using the developer's own credentials.
+**The Forage MCP server**, a built-in ReadMe feature, goes further: it lets a connected AI coding assistant query the API documentation directly while a developer works, instead of relying on training data that might be stale or wrong. It exposes five tools. Four are read-only lookups: list every API endpoint, search endpoints by keyword, get the full schema and error catalog for one endpoint, and get the sandbox and production base URLs. The fifth, `execute-request`, runs a live API call using the developer's own credentials.
 
 I built the MCP tool-set documentation on the developer-resources page, and the skill that generated its hero image. The MCP Tools Reference page itself, cataloging what each of the five tools returns and where their coverage stops, is confirmed live and part of the system I directed. That reference does something most tool docs skip: it states plainly where the tools *don't* help. The API reference tools only know the OpenAPI schema, so a question about integration sequencing or a required field that lives only in a guide (not the schema) can get a confidently wrong answer from an AI reasoning off the server alone. The docs say so directly, and point back to the guide.
 
